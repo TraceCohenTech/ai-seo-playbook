@@ -5,8 +5,8 @@ Search Console API for [valueaddvc.com](https://valueaddvc.com) (property `sc-do
 has a stated window, and was pulled on **2026-09-24** unless a section says otherwise. If a number
 elsewhere in this repo disagrees with this file, this file wins.
 
-> **These are results from the summer of 2026, not today's traffic.** Our search traffic dropped sharply in October 2026 and
-> is still down. What we changed and learned is in [chapter 7](docs/playbook/07-incident-sitewide-filter-oct-2026.md).
+> **These are results from the summer of 2026, not today's traffic.** We lost search traffic this
+> fall and we are working on getting it back. What we changed and learned is in [chapter 7](docs/playbook/07-incident-sitewide-filter-oct-2026.md).
 
 ## Search performance (90 days to 2026-09-22)
 
@@ -69,11 +69,6 @@ were back at their earlier level by 2026-09-22. See [Incidents and guardrails](d
 
 On 2026-11-27 we ran 30 search queries on Google, logged out, US English: an AI Overview appeared on 30 of 30 and cited us
 on 3. See [chapter 1](docs/playbook/01-geo-aeo.md#what-our-own-tests-show).
-
-## Chart audit, December 2026
-
-889 charts read against their sources, all on pages a script had flagged: 90 wrong or misleading, 44 out of date. The full
-table is in [chapter 8](docs/playbook/08-checking-figures-and-charts.md).
 
 ## Reproduce
 

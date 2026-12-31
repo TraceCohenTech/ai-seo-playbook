@@ -33,8 +33,8 @@ No install, no account, no key. The Search Console scripts also need `npm ci` an
 
 We run [valueaddvc.com](https://valueaddvc.com), a startup and venture-capital site with about 1,100 articles and thousands
 of data pages. From June 25 to September 22, 2026 Google counted **11.08M impressions and 44.8K clicks**; from April 24 to
-December 28, 2026, **16M+ and 71K+**. Those are results from those dates and do not describe today: our search traffic
-dropped sharply in October, it is still down, and we are working on getting it back.
+December 28, 2026, **16M+ and 71K+**. Those are results from those dates and do not describe today.
+We lost search traffic this fall and we are working on getting it back.
 [What we changed and what we learned](docs/playbook/07-incident-sitewide-filter-oct-2026.md) is chapter 7.
 
 All numbers, with their dates and methods, are in [RESULTS.md](RESULTS.md).
@@ -45,7 +45,7 @@ All numbers, with their dates and methods, are in [RESULTS.md](RESULTS.md).
   click. A new title does nothing for those pages. [Chapter 1](docs/playbook/01-geo-aeo.md)
 - **Most "wins" are not wins.** Against pages we left alone, new titles gained roughly 19 to 48 points in clicks. New
   descriptions gained nothing. [Chapter 2](docs/playbook/02-measurement.md)
-- **Charts are where errors hide.** We read 889 of our own; 90 were wrong or misleading.
+- **Charts are where errors hide.** The most common mistake is a caption its own bars contradict.
   [Chapter 8](docs/playbook/08-checking-figures-and-charts.md)
 - **Google Search ignores `llms.txt`.** Google says so, along with much else about GEO and AEO.
   [Chapter 1](docs/playbook/01-geo-aeo.md#what-google-says-about-geo-and-aeo)

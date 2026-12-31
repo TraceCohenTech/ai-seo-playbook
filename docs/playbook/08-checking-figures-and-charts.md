@@ -1,32 +1,21 @@
 # 8. Checking figures and charts
 
-**In December 2026 we read 889 of our own charts against their sources. 90 were wrong or misleading and 44 were out of
-date: about one in seven.** Most had passed every check we had, because the checks read the text and nobody read the
-picture. This chapter is what was wrong with them, and the rules that find such charts.
+**In December 2026 we read a large set of our own charts against their sources, and found mistakes that every earlier check
+had missed.** Those checks read the text. Nobody read the picture. This chapter is the kinds of mistakes we found, and the
+rules that find such charts. We are still working through our older ones.
 
 ## What we found
 
-All 889 charts stood on pages where a script had raised at least one flag, so the share for a whole site is lower. In a
-sample of 20 charts it had not flagged, one was wrong.
+Most common first:
 
-| Result | Charts |
+| Fault | What it looks like |
 |---|---|
-| The figures were in the source, or most of them were | 283 |
-| Not found in the sources we could open | 241 |
-| Our own count or calculation, not redone | 82 |
-| The source refuses automated reading, so not checked | 81 |
-| No source link at all | 68 |
-| **Wrong or misleading** | **90** |
-| **Out of date** | **44** |
+| The caption contradicts the bars | "Each round doubled the last" over $30M, $35M and $70M. "6x all others combined" where the bars say 4x. |
+| Two measures, dates or methods on one scale | Dollars next to gigawatts. One company's September figure in a race with another's from early last year. |
+| A value the source does not support | A reported target drawn as a closed price. One round drawn as all money raised. |
+| Bars that are not data | Yes and no drawn as 1 and 0. A missing figure drawn as zero. |
 
-The 90, sorted by their main fault:
-
-| Fault | Charts | What it looks like |
-|---|---|---|
-| The caption contradicts the bars | 32 | "Each round doubled the last" over $30M, $35M and $70M. "6x all others combined" where the bars say 4x. |
-| Two measures, dates or methods on one scale | 28 | Dollars next to gigawatts. One company's September figure in a race with another's from early last year. |
-| A value the source does not support | 23 | A reported target drawn as a closed price. One round drawn as all money raised. |
-| Bars that are not data | 7 | Yes and no drawn as 1 and 0. A missing figure drawn as zero. |
+Others had been right once and were out of date, or named a source without linking to it.
 
 The commonest fault is also the cheapest to find, because **the chart holds its own evidence**. No source is needed to see
 that $30M to $35M is not double.
@@ -44,9 +33,8 @@ Each is a reason to look. None is a verdict.
 7. The chart calls its own numbers "illustrative". Made-up inputs are fine in a worked example whose title says "Example".
 8. The figure disagrees with a newer one on another page of your own site.
 
-We tested rules 2, 3, 4, 5 and 8 on 40 random charts that we also read by hand. They caught all 12 wrong ones and
-all 8 whose figures could not be confirmed, and they also flagged 5 of the 13 right ones. Two rules were added after we
-had seen that sample, so expect a little less on yours.
+We tried rules 2, 3, 4, 5 and 8 on a small random sample that we also read by hand. They caught every wrong chart in it, and
+they flagged some right ones too. Two of the rules were added after we had seen the sample, so expect a little less on yours.
 
 [`claims-checker`](../../scripts/claims-checker.mjs) covers rules 1, 2, 6 and 7 and part of 4. It also lists paragraphs with
 a figure and no source link nearby. It needs no network and no model:
@@ -60,10 +48,9 @@ figure  market.md:6  $48 billion, 31%: no source link nearby
 3 files, 2 charts read. 1 block with an unsourced figure, 2 chart problems.
 ```
 
-On an old site the list is long: ours had thousands of paragraphs with an unlinked figure. Start with your most read pages,
-and use `--file` with `--strict` in CI so that new pages start clean. About half of the caption warnings on our old charts
-were real mistakes. The other half were captions about a figure the chart does not draw, which a reader cannot check
-either.
+On an old site the list is long. Start with your most read pages,
+and use `--file` with `--strict` in CI so that new pages start clean. A caption warning can also mean
+that the caption is about a figure the chart does not draw. A reader cannot check that either, so fix it too.
 
 **What no script finds:** a figure the linked source does not contain, or one that belongs to another company, date or
 measure. Someone has to open the source. [`evidence-verifier`](../../scripts/evidence-verifier.mjs) helps when you store

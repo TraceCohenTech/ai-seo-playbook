@@ -11,7 +11,7 @@
  *            chart itself calls illustrative
  *
  * A hit means "look here", never "wrong". It cannot tell whether a linked page really contains the figure: use
- * evidence-verifier.mjs for that. How we use it, and what we found in 889 charts: docs/playbook/08-checking-figures-and-charts.md
+ * evidence-verifier.mjs for that. How we use it, and the kinds of mistakes it finds: docs/playbook/08-checking-figures-and-charts.md
  *
  * Usage:
  *   node scripts/claims-checker.mjs --dir ./content

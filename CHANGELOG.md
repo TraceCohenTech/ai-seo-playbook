@@ -11,8 +11,8 @@
 
 **New and rewritten chapters**
 - [7. What we changed and what we learned from the fall 2026 updates](docs/playbook/07-incident-sitewide-filter-oct-2026.md):
-  our search traffic dropped in October 2026; the fixes, the lessons, what Google itself says, and our predictions, scored
-- [8. Checking figures and charts](docs/playbook/08-checking-figures-and-charts.md): what was wrong in 889 of our own charts
+  the fixes, the lessons, what Google itself says, and our predictions, scored
+- [8. Checking figures and charts](docs/playbook/08-checking-figures-and-charts.md): the kinds of mistakes we found in our own charts, and the rules that find them
 - [9. Prove it before you ship](docs/playbook/09-prove-it-before-you-ship.md): a saved source for every figure, a merge
   check, a live check
 - Chapter 1: what Google says about GEO and AEO, and our own citation check

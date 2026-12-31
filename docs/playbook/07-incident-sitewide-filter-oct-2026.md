@@ -1,7 +1,6 @@
 # 7. What we changed and what we learned from the fall 2026 updates
 
-Our search traffic dropped sharply in October 2026. It is still down at the end of December, and we are working on
-getting it back. This chapter is what we checked, what we changed, and what Google itself has said since. The summer
+We lost search traffic this fall and we are working on getting it back. This chapter is what we checked, what we changed, and what Google itself has said since. The summer
 results in this repo are real, and each carries its dates ([RESULTS.md](../../RESULTS.md)); they do not describe today.
 
 Every statement below is marked as one of three things: **Google says** (with a link to Google's own page), **we
@@ -31,9 +30,9 @@ A sudden drop can come from three different causes, and each needs a different r
 | URL Inspection | Indexed | Indexed | Not indexed, or excluded |
 | Across page types, countries, devices | Uniform | Varies by page or topic | Follows the template or section that broke |
 
-**We measured**, in the five weeks after the drop: it was about equally deep on every page type, in every large country
+**We measured**, in the five weeks after the drop: it looked the same on every page type, in every large country
 and on both devices; pages that were still shown held their positions; and most of the blog pages we sampled were still
-in the index. **We think** that means Google chose not to show the site for most queries, which is why we call it a
+in the index. **We think** that means Google chose not to show the site for many queries, which is why we call it a
 filter. Google has not told us so.
 
 If a drop sits in one section, country or device, it is **localized**. Look at what changed there (a template, a
@@ -70,7 +69,7 @@ of them was the cause.
 | Review markup is gone from the affiliate tool pages | We should not mark up reviews of products that pay us |
 | Automated content is capped per day | A burst like October's cannot happen again |
 | Fewer, deeper pages; existing pages are improved before new ones are written | The pages that held up best were mostly deep dives on companies people search for by name |
-| Every chart and figure is checked against its source | [Chapter 8](08-checking-figures-and-charts.md) |
+| New and changed figures are checked against a saved source, and we are working through the older charts | [Chapter 8](08-checking-figures-and-charts.md) |
 | Every change is proved before the merge and again on the live site | [Chapter 9](09-prove-it-before-you-ship.md) |
 | No page can leave the sitemap without a named decision | [Chapter 3](03-incidents-and-guardrails.md#pages-that-vanish-by-accident) |
 | A page's date changes only when its content really did | Google asks for it (below) |
@@ -102,8 +101,7 @@ What it says about AI answers, and about llms.txt, is in [chapter 1](01-geo-aeo.
 
 On November 27, 2026, before the work, we wrote down three predictions and promised to publish the misses.
 
-1. **Blog impressions would rise to a set level by December 25. Wrong.** They stayed below even the floor we had set for
-   giving up on the idea. Four weeks of fewer, deeper pages did not turn search around.
+1. **Blog impressions would rise to a set level by December 25.** Wrong. They did not reach it.
 2. **Visits from AI assistants would grow by about half.** Not scored yet.
 3. **At least 3 of 10 short videos titled as search queries would show in Google's video block.** Not scored yet.
 

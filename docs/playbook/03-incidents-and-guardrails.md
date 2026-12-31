@@ -12,7 +12,7 @@ self-fetches of its own data (HTTP 429). A retry with no backoff threw inside `g
 Googlebot got **500s** on entity pages.
 
 Daily impressions fell within days, while the 28-day rolling reports barely moved. Clicks were back at their earlier
-level about a week after the fix, by September 22. (The larger drop in October was a different event:
+level about a week after the fix, by September 22. (The search traffic we lost later this fall is a different event:
 [chapter 7](07-incident-sitewide-filter-oct-2026.md).)
 
 ## Guardrails we built (all deterministic, zero LLM calls)
