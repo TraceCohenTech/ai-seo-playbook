@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 365" width="1060" height="365" role="img" aria-label="Terminal output of claims-checker, visible-pages and glued-links on the sample site"><rect width="1060" height="365" rx="10" fill="#0f172a"/>
+<circle cx="22" cy="20" r="6" fill="#475569"/><circle cx="42" cy="20" r="6" fill="#475569"/><circle cx="62" cy="20" r="6" fill="#475569"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" xml:space="preserve">
+<text x="20" y="56" fill="#f8fafc"><tspan fill="#34d399">$ </tspan>node scripts/claims-checker.mjs --dir ./site</text>
+<text x="20" y="79" fill="#fbbf24">chart   funding/page.tsx:11  &quot;Acme rounds, $M&quot;: caption says &quot;Each round roughly doubled&quot;, but one step is 1.17 times</text>
+<text x="20" y="102" fill="#fbbf24">chart   pricing/page.tsx:5  &quot;Where the revenue comes from (illustrative)&quot;: calls its own numbers illustrative</text>
+<text x="20" y="125" fill="#7dd3fc">figure  market.md:6  $48 billion, 31%: no source link nearby</text>
+<text x="20" y="148" fill="#94a3b8">3 files, 2 charts read. 1 block with an unsourced figure, 2 chart problems.</text>
+<text x="20" y="194" fill="#f8fafc"><tspan fill="#34d399">$ </tspan>node scripts/visible-pages.mjs --sitemap ./sitemap.xml</text>
+<text x="20" y="217" fill="#fbbf24">LOST   /funding</text>
+<text x="20" y="240" fill="#94a3b8">5 pages on the list, 3 in the sitemap, 1 lost without a decision.</text>
+<text x="20" y="286" fill="#f8fafc"><tspan fill="#34d399">$ </tspan>node scripts/glued-links.mjs --dir ./site</text>
+<text x="20" y="309" fill="#fbbf24">funding/page.tsx:13  &quot;…raised $70 million in 2025, according to&quot; + &quot;its press release . The round was led by…&quot;</text>
+<text x="20" y="332" fill="#94a3b8">2 files read, 1 word glued to a link.</text>
+</g></svg>

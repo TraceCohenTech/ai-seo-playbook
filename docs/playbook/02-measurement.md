@@ -34,7 +34,7 @@ What it showed on valueaddvc.com (blog, ±21 days around each change):
 4. **Selection bias.** "Refresh the top 20 posts by clicks" picks pages at their peak. News-driven posts
    decay whatever you do. Exclude fading pages (recent 14-day impressions < 50% of the prior 14) before
    choosing what to refresh.
-5. **Rolling windows hide cliffs.** A 28-day rolling report turned a 55% overnight drop into a gentle
+5. **Rolling windows hide cliffs.** A 28-day rolling report turned a steep overnight drop into a gentle
    slope. Watch daily data ([`traffic-guard.mjs`](../../scripts/traffic-guard.mjs)).
 6. **Provisional days.** GSC's newest two or three days are incomplete. Judge "yesterday" three days late.
 7. **Blended CTR.** See [GEO/AEO](01-geo-aeo.md). Measure CTR on human-shaped queries, or AI-agent

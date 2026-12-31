@@ -5,6 +5,7 @@ node_modules/
 !config/*.json
 !schemas/*.json
 !samples/*.json
+!tests/fixtures/checks/*.json
 .env
 .DS_Store
 node_modules

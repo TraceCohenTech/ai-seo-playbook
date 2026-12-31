@@ -1,0 +1,26 @@
+[
+  {
+    "kind": "chart",
+    "file": "funding/page.tsx",
+    "line": 11,
+    "title": "Acme rounds, $M",
+    "why": "caption says \"Each round roughly doubled\", but one step is 1.17 times"
+  },
+  {
+    "kind": "chart",
+    "file": "pricing/page.tsx",
+    "line": 5,
+    "title": "Where the revenue comes from (illustrative)",
+    "why": "calls its own numbers illustrative"
+  },
+  {
+    "kind": "figure",
+    "file": "market.md",
+    "line": 6,
+    "figures": [
+      "$48 billion",
+      "31%"
+    ],
+    "excerpt": "The warehouse robot market reached $48 billion in 2026, up 31% in a year."
+  }
+]

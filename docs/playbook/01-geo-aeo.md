@@ -41,9 +41,34 @@ What we observe working, and what we built for:
   "~$2T (target)" became "valuation: ~$2T". An IPO *target* then showed as a valuation in Google's
   results. Qualifiers like *target*, *reported* and *in talks* must never be the part a template cuts.
 
+## What Google says about GEO and AEO
+
+Google's [guide to optimizing for generative AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+(updated December 2, 2026) is blunter than most advice sold under these names. For Google Search:
+
+| Advice you will hear | Google says |
+|---|---|
+| GEO and AEO are a new discipline | "optimizing for generative AI search is optimizing for the search experience, and thus still SEO" |
+| Publish an `llms.txt` | Google Search ignores it. It will "neither harm nor help" there. It is fine for other services that read it. |
+| Break your text into small chunks for AI | "There's no requirement to break your content into tiny pieces" |
+| Add special schema for AI | "there's no special schema.org markup you need to add" |
+| Write a page for every way a question can be asked | Done mainly to manipulate rankings or AI answers, this breaks the scaled content abuse policy |
+| What does matter | Unique content that is accurate and up to date, on pages that are indexed and can show a snippet |
+
+ChatGPT, Perplexity and Claude have their own systems, and this guide does not speak for them.
+
+## What our own tests show
+
+- **AI answers cited us for data few others have.** On November 27, 2026 we checked 30 search queries on Google, logged out,
+  US English. All 30 showed an AI Overview. It cited us on 3, and all three were pages with data that few other sites
+  carry. One check on one day is a small sample.
+- **AI agents read far more than they click.** 28 days to September 21, 2026: the split at the top of this chapter.
+- **You can run the same test.** [`ai-citation-tracker`](../../scripts/ai-citation-tracker.mjs) asks the official APIs a fixed
+  list of prompts and records who is cited. Repeat it with the same prompts, and trust the trend more than any single run.
+
 ## Distribution channels built for machines
 
-- **`/llms.txt`**: a plain-text map of your site for LLMs. Keep it current. Ours had drifted: it
+- **`/llms.txt`**: a plain-text map of your site for the assistants that read it. Google Search does not. Keep it current. Ours had drifted: it
   advertised a URL that 308-redirected to the homepage, and API endpoints that `robots.txt` blocks.
   Audit it like a sitemap: no redirects, no disallowed paths, and your most citable sections first.
 - **An MCP endpoint.** Exposing read-only data over the Model Context Protocol lets AI assistants query
@@ -78,3 +103,4 @@ LLM agents to research facts:
 - [ ] Title templates never strip qualifiers (target / reported / in talks)
 - [ ] `/llms.txt` has no redirects and no robots-blocked paths
 - [ ] Facts from LLM research pass `evidence-verifier.mjs` before publishing
+- [ ] Charts and figures pass `claims-checker.mjs` ([chapter 8](08-checking-figures-and-charts.md))

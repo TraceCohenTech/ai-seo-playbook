@@ -11,9 +11,9 @@ The same day, crawler fan-out on thousands of newly-rendered entity pages rate-l
 self-fetches of its own data (HTTP 429). A retry with no backoff threw inside `generateMetadata`, and
 Googlebot got **500s** on entity pages.
 
-Daily impressions fell about 55% within days. The 28-day rolling reports barely moved. Clicks fully
-recovered within about a week of the fix. Impressions recovered more slowly, and most of what stayed
-lost was machine-query volume that never clicked.
+Daily impressions fell within days, while the 28-day rolling reports barely moved. Clicks were back at their earlier
+level about a week after the fix, by September 22. (The larger drop in October was a different event:
+[chapter 7](07-incident-sitewide-filter-oct-2026.md).)
 
 ## Guardrails we built (all deterministic, zero LLM calls)
 
@@ -25,6 +25,44 @@ lost was machine-query volume that never clicked.
 | Protected-file pre-push gate | risky edits to SEO-critical files | Pushes touching middleware, the Next config, robots, sitemaps or the root layout need an explicit reviewed tag in the commit message |
 | Deploy verification | "merged" ≠ "live" | Poll a `/version.json` for the merge SHA, then test live pages |
 | Heartbeat for scheduled jobs | a dead server or stuck cron | Alert if no automation commit lands for N hours |
+
+## Pages that vanish by accident
+
+In December 2026 we corrected some company data. The data feeds a score, the score decides which pages may be indexed, and
+one page out of about 7,500 quietly lost its place. Nothing failed, and no one was told. A page can leave search this way
+through any data fix, template change or import.
+
+So we keep a list of every page our released sitemaps have ever shown. A test compares each new build with it. A page that
+is missing fails the test until someone fixes it or signs for it, with a reason, a name and a date.
+[`visible-pages`](../../scripts/visible-pages.mjs) does the same for any site with a sitemap:
+
+```console
+$ node scripts/visible-pages.mjs --sitemap ./out/sitemap.xml
+LOST   /funding
+5 pages on the list, 3 in the sitemap, 1 lost without a decision.
+Fix the page, or name it in visible-pages-removals.json with a reason, who approved it and the date.
+```
+
+Make the list from the **live** sitemap, right after a release. A list made from the build you are about to ship would
+already miss the page you are about to lose.
+
+## A loading screen that never left
+
+On 12 of our tool pages a "Loading..." screen could stay on top of a tool that worked. Every check was green: status 200,
+right title, right text. Only the reader could not use the page.
+
+The tool sat in an `<iframe>` that was already in the server's HTML. The script removed the loading screen when the frame's
+`load` event fired. When the tool arrived **before** the script had started, the event was missed, and the screen stayed. On
+a fast connection to the tool and a slow one to the scripts, that is the normal order.
+
+We forced the race both ways, on 12 pages at two screen widths. With the scripts held back, the tool was covered 24 times
+out of 24. After the fix, 0 out of 24. The fix has two parts:
+
+- Put the loading screen **behind** the content. Then it cannot cover anything, whatever the script does.
+- When the script starts, check whether the content has already arrived. Never rely on the event alone.
+
+The same trap waits in images, videos, fonts and embeds. Test it by delaying your own scripts for a few seconds and looking
+at a screenshot.
 
 ## Rules we now follow
 
@@ -45,3 +83,5 @@ lost was machine-query volume that never clicked.
    protection. Sample and pace ([`sitemap-health.mjs`](../../scripts/sitemap-health.mjs)).
 8. **Alerts must reach a human.** Our cron alerts used macOS notification commands, which silently did
    nothing on the Linux server they had moved to. Test the alert path end to end.
+9. **A page leaves the sitemap by decision only**, with a reason, a name and a date.
+10. **Nothing that waits for a script may cover the content.**

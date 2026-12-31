@@ -5,10 +5,8 @@ Search Console API for [valueaddvc.com](https://valueaddvc.com) (property `sc-do
 has a stated window, and was pulled on **2026-09-24** unless a section says otherwise. If a number
 elsewhere in this repo disagrees with this file, this file wins.
 
-> **Since Oct 19, 2026 the site has been under a sitewide Google filter** and daily impressions are
-> down about 98% vs Oct 1 to 17. The 90-day numbers below are real but describe the window Jun 25 to Sep 22, 2026,
-> not today. See [Since Oct 19, 2026](#since-oct-19-2026) and
-> [chapter 7](docs/playbook/07-incident-sitewide-filter-oct-2026.md).
+> **These are results from the summer of 2026, not today's traffic.** Our search traffic dropped sharply in October 2026 and
+> is still down. What we changed and learned is in [chapter 7](docs/playbook/07-incident-sitewide-filter-oct-2026.md).
 
 ## Search performance (90 days to 2026-09-22)
 
@@ -54,48 +52,28 @@ The effect is robust in sign; its size is ~19–48 points of lift over the contr
 | Snippet rewrites, Sep 3, 2026 | 68 | +2% | +14% |
 | Freshness refreshes, Sep 2026 | 10 | −38% | +14% (selection bias: pages picked at their news peak) |
 
-## The incident
+## Since the property's data begins
 
-A site-wide `X-Robots-Tag: noindex` was live for ~28 hours (2026-09-16 → 2026-09-17). Daily
-impressions fell ~55% at the low point. Clicks recovered to pre-incident levels within about a
-week (~1,100/day on 2026-09-21/22 vs ~940/day in the week of 2026-09-07). See
-[Incidents and guardrails](docs/playbook/03-incidents-and-guardrails.md).
-
-## Since Oct 19, 2026
-
-Pulled late November 2026. On 2026-10-19 the site hit a sitewide Google filter: no confirmed update,
-no manual action, pages still indexed. Full write-up in
-[chapter 7](docs/playbook/07-incident-sitewide-filter-oct-2026.md).
-
-| Day or window | Impressions per day | Clicks per day |
+| Window | Impressions | Clicks |
 |---|---|---|
-| Mid-September 2026 | 150K to 300K | ~400 to 1,000 |
-| After the September 2026 spam update (from Sep 24) | ~100K to 200K | |
-| 2026-10-18 | 101,465 | |
-| 2026-10-19 | 6,489 | |
-| 2026-10-20 onward | ~2,000 to 6,000 | ~15 to 85 |
-| 2026-11-19 to 2026-11-25 (average) | ~2,900 | |
+| 2026-04-24 to 2026-12-28 | **16M+** | **71K+** |
 
-Impressions per day by page type, pre 2026-10-01 to 10-17 vs post 2026-10-20 to 11-25:
+Rounded down. Most of it falls in the summer window above.
 
-| Page type | Pre | Post | Change |
-|---|---|---|---|
-| Blog | 72,382 | 1,757 | -98% |
-| News stories | 48,697 | 368 | -99% |
-| VC profiles | 6,289 | 132 | -98% |
-| Tools | 4,618 | 55 | -99% |
-| Homepage | 1,194 | 66 | -94% |
-| A subdomain | 3,288 | 77 | -98% |
+## The September incident
 
-- **Retention by country:** US, UK, Canada, Germany ~1.7%; India, Brazil, France ~1.0 to 1.1%.
-- **Retention by device:** desktop 1.5%, mobile 2.1%.
-- **Pages with at least 30 impressions/day pre-cliff:** 1,089; median retention 0.3%; ~4% kept more than 5%.
-- **Indexing:** ~95% of blog URLs still indexed by our daily index-coverage estimate; 27/30 (90%) in a Nov 8-14 spot check.
-- **Logged-out check, 2026-11-27, 30 top lost queries:** on page one for 0 of 30; AI Overviews on 30 of 30,
-  still citing us on 3.
+A site-wide `X-Robots-Tag: noindex` was live for about 28 hours (2026-09-16 to 2026-09-17). Daily impressions fell; clicks
+were back at their earlier level by 2026-09-22. See [Incidents and guardrails](docs/playbook/03-incidents-and-guardrails.md).
 
-Reproduce the diagnosis on your own exports with
-[`filter-detector.mjs`](scripts/filter-detector.mjs).
+## AI answers, one check
+
+On 2026-11-27 we ran 30 search queries on Google, logged out, US English: an AI Overview appeared on 30 of 30 and cited us
+on 3. See [chapter 1](docs/playbook/01-geo-aeo.md#what-our-own-tests-show).
+
+## Chart audit, December 2026
+
+889 charts read against their sources, all on pages a script had flagged: 90 wrong or misleading, 44 out of date. The full
+table is in [chapter 8](docs/playbook/08-checking-figures-and-charts.md).
 
 ## Reproduce
 

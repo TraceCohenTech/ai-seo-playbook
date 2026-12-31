@@ -1,0 +1,8 @@
+[
+  {
+    "where": "funding/page.tsx:13",
+    "line": 13,
+    "before": "raised $70 million in 2025, according to",
+    "after": "its press release . The round was led by"
+  }
+]
