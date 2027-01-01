@@ -1,153 +1,120 @@
-# 7. Incident: the October 2026 sitewide filter
+# 7. What we changed and what we learned from the fall 2026 updates
 
-The numbers in the rest of this playbook come from a 90-day window that ended on September 22, 2026
-([RESULTS.md](../../RESULTS.md)). This chapter covers what happened after. On October 19, 2026,
-valueaddvc.com lost about 94% of its Google impressions in one day, and it has not come back as of
-late November. We are publishing it because a playbook that only shows the good windows is not one
-you should trust.
+We lost search traffic this fall and we are working on getting it back. This chapter is what we checked, what we changed, and what Google itself has said since. The summer
+results in this repo are real, and each carries its dates ([RESULTS.md](../../RESULTS.md)); they do not describe today.
 
-All figures are from our own Search Console property (`sc-domain:valueaddvc.com`), with windows stated.
+Every statement below is marked as one of three things: **Google says** (with a link to Google's own page), **we
+measured** (on [valueaddvc.com](https://valueaddvc.com)), or **we think** (a reading we cannot prove).
 
-## What happened
+## The updates, by Google's own dashboard
 
-| Period | Impressions per day | Clicks per day |
+| Update | Dates | What Google said about it |
 |---|---|---|
-| Mid-September 2026 | 150K to 300K | about 400 to 1,000 |
-| After the September 2026 spam update (began Sep 24, rolled out over ~13.7 days) | roughly 100K to 200K | |
-| October 18, 2026 | 101,465 | |
-| October 19, 2026 | 6,489 | |
-| Since then | about 2,000 to 6,000 (Nov 19 to 25 average: ~2,900) | about 15 to 85 |
+| [September 2026 spam update](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history) | from Sep 24, 13 days 16 hours | |
+| [November 2026 core update](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history) | from Nov 10, 13 days 20 hours | |
+| [December 2026 core update](https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X) | Dec 2 to Dec 18 | "how our systems understand and rank relevant content (including for longer and more complex questions)" |
+| [December 2026 spam update](https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z) | Dec 8 to Dec 9 | applies globally and to all languages |
+| [January 2027 core update](https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp) | announced Dec 16, not released as of Dec 31 | "how our systems evaluate content, including freshness, especially when people ask longer, more complex questions" |
 
-The September spam update cost us some traffic, but the site kept working. October was a different
-kind of event: a smaller dip on October 16 to 17, then a one-day cliff on October 19.
-
-Every part of the site fell by the same share. Pre window October 1 to 17, post window October 20 to
-November 25, impressions per day:
-
-| Page type | Before | After | Change |
-|---|---|---|---|
-| Blog | 72,382 | 1,757 | -98% |
-| News stories | 48,697 | 368 | -99% |
-| VC profiles | 6,289 | 132 | -98% |
-| Tools | 4,618 | 55 | -99% |
-| Homepage | 1,194 | 66 | -94% |
-| A subdomain | 3,288 | 77 | -98% |
-
-Retention was just as flat across markets and devices: the US, UK, Canada and Germany kept about 1.7%
-of their impressions; India, Brazil and France about 1.0% to 1.1%. Desktop kept 1.5% and mobile 2.1%.
-
-Two things did not change:
-
-- **Pages stayed indexed.** Our daily index-coverage estimate (URL Inspection sampling) puts about 95% of blog URLs still indexed; a separate 30-URL spot check on Nov 8 to 14 found 27 of 30 (90%), and the 3 misses were renamed URLs that now redirect.
-- **When Google did show a page, it still ranked well**, usually around positions 1 to 5. Example:
-  "is anthropic profitable" went from 188 impressions a day at an average position of 3.5 to about one
-  impression a month at position 2.
-
-Of the 1,089 pages that had at least 30 impressions a day before the cliff, the median page kept 0.3%
-of its impressions. About 4% kept more than 5%. The survivors were mostly deep dives on big-name
-companies.
-
-### What the results page looks like now
-
-On November 27 we checked the 30 biggest lost queries logged out (`hl=en`, `gl=us`, `pws=0`):
-
-- We were on page one for **0 of 30**.
-- AI Overviews appeared on **30 of 30**, and still cited us on 3 of them. All three are pages
-  with data few other sites carry. AI Overviews also still cited us on our control queries (brand and surviving pages), and our
-  brand query still ranked #1.
-- A video block appeared on 30 of 30.
-- The sites on page one instead, by number of the 30 queries where they appeared: Reddit (16), Wikipedia (13), LinkedIn (10), Forbes (9),
-  multiples.vc (8), Reuters, TechCrunch, Yahoo Finance and YouTube (7 each), and Sacra, TrueUp,
-  Renaissance Capital, IPOScoop and X (5 each).
-- Sites with the same kind of data pages as ours (multiples.vc, Sacra, TrueUp) still rank on page one. So
-  "data sites" as a category do not appear to be the target.
-
-Google did not confirm an update on October 19. Third-party trackers reported unconfirmed volatility on
-October 16 and October 20 to 21. Search Console shows no manual action.
+Our drop came on October 19. **We measured:** the dashboard lists no ranking update that starts or runs on that day, and
+Search Console shows no manual action. The November and December updates have not brought our traffic back.
 
 ## Filter, demotion or indexing problem?
 
-A cliff can come from three very different causes, and each needs a different response. Diagnose first.
+A sudden drop can come from three different causes, and each needs a different response. Diagnose first.
 
 | Signal | Sitewide filter | Demotion | Indexing problem |
 |---|---|---|---|
 | Impressions | Fall by about the same share everywhere | Fall, often unevenly | Fall on the pages that dropped out |
-| Position when shown | Held (still 1 to 5) | Worse (page one becomes page two or three) | n/a, the page is not shown at all |
+| Position when shown | Held | Worse (page one becomes page two or three) | n/a, the page is not shown at all |
 | URL Inspection | Indexed | Indexed | Not indexed, or excluded |
 | Across page types, countries, devices | Uniform | Varies by page or topic | Follows the template or section that broke |
 
-Our case fits the first column on every row: uniform low retention across six page types, seven countries
-and both devices, positions held when shown, and 90 to 95% of sampled blog pages still indexed. That pattern means
-Google is choosing not to show the site for most queries. It is not saying our pages are worse than the
-ones it shows instead.
+**We measured**, in the five weeks after the drop: it looked the same on every page type, in every large country
+and on both devices; pages that were still shown held their positions; and most of the blog pages we sampled were still
+in the index. **We think** that means Google chose not to show the site for many queries, which is why we call it a
+filter. Google has not told us so.
 
-If the drop is concentrated in one section, country or device, it is **localized**. Look at what changed
-there (a template, a redirect, a hreflang rule, a mobile rendering bug) before you assume anything sitewide.
+If a drop sits in one section, country or device, it is **localized**. Look at what changed there (a template, a
+redirect, a hreflang rule, a mobile bug) before you assume anything sitewide.
 
-[`filter-detector`](../../scripts/filter-detector.mjs) runs this test on Search Console exports. It reports
-retention by page type, country and device, position-when-shown before and after, the per-page retention
-distribution, and a verdict: SITEWIDE FILTER, DEMOTION, LOCALIZED, INDEXING PROBLEM, NO CLIFF or
-INCONCLUSIVE. The thresholds are heuristics, documented in `--help`, and you can change each one.
+[`filter-detector`](../../scripts/filter-detector.mjs) runs this test offline on Search Console exports. Its verdicts are
+SITEWIDE FILTER, DEMOTION, LOCALIZED, INDEXING PROBLEM, NO CLIFF or INCONCLUSIVE. The thresholds are heuristics, they are
+listed in `--help`, and you can change each one.
 
 ```bash
 node scripts/filter-detector.mjs --pages pages.jsonl --countries countries.csv --devices devices.csv \
-  --cliff 2026-10-19 --pre-days 17 --indexed-share 0.95
+  --cliff YYYY-MM-DD --pre-days 17 --indexed-share 0.95
 ```
 
-## Causes: what we know and what we infer
+## What we think contributed
 
-**Proven** (from our own data): the timing (a dip on October 16 to 17, then the cliff on October 19), the uniform shape, held positions,
-pages still indexed, no manual action, and who replaced us.
+Google does not say why a site is shown less. These are things we did in the weeks before. We cannot prove that any one
+of them was the cause.
 
-**Inferred.** Google does not tell you why a site is filtered. These are the things we did in the weeks
-before that we believe contributed. We cannot prove any single one was the cause.
-
-1. **A content burst.** About 49 new posts and about 218 rewritten posts went live between October 14 and 18.
-   This is our leading explanation: it is the biggest change in the days before the cliff, and the sites
-   that publish the same kind of pages at a steady pace still rank.
-2. **Paid cards next to rankings.** A sponsor page offered a labelled, paid Featured card at the top of
-   ranking pages, and sponsored articles. Links were marked `rel="sponsored"` and the page said rankings
-   were not for sale, but a paid card above a ranked list can read as paid placement.
+1. **A content burst.** About 49 new posts and about 218 rewritten posts went live between October 14 and 18. This is our
+   leading explanation, because it was the biggest change in the days before.
+2. **Paid cards next to rankings.** A sponsor page offered a labelled, paid card at the top of ranking pages, and
+   sponsored articles. The links were marked, and the page said rankings were not for sale. A paid card above a ranked
+   list can still read as paid placement.
 3. **Unqualified paid links.** Some paid and affiliate links did not carry `rel="sponsored"`.
 4. **Review markup on affiliate tool pages.** Review structured data on pages that earned affiliate revenue.
 
 ## What we changed
 
-Between October 19 and November 26:
+| Change | Why |
+|---|---|
+| Every paid or affiliate link carries `rel="sponsored"`, and a test fails the build if one does not | Google asks for it (below) |
+| Sponsor cards sit in their own block, apart from the ranking and never numbered | A reader must see at a glance what is paid |
+| Review markup is gone from the affiliate tool pages | We should not mark up reviews of products that pay us |
+| Automated content is capped per day | A burst like October's cannot happen again |
+| Fewer, deeper pages; existing pages are improved before new ones are written | The pages that held up best were mostly deep dives on companies people search for by name |
+| New and changed figures are checked against a saved source, and we are working through the older charts | [Chapter 8](08-checking-figures-and-charts.md) |
+| Every change is proved before the merge and again on the live site | [Chapter 9](09-prove-it-before-you-ship.md) |
+| No page can leave the sitemap without a named decision | [Chapter 3](03-incidents-and-guardrails.md#pages-that-vanish-by-accident) |
+| A page's date changes only when its content really did | Google asks for it (below) |
 
-- Every paid or affiliate link now carries `rel="sponsored"`, and a test fails the build if one does not.
-- Sponsor cards now sit in their own block, separate from the ranking and never numbered.
-- Review markup is gone from the affiliate tool pages.
-- Automated content is capped, so a burst like October 14 to 18 cannot happen again.
+One mistake after the drop: we renamed about 45 page addresses with 308 redirects (October 31 and November 5), hoping
+cleaner URLs would help. We saw no benefit, and it added churn to a site that needed calm. We stopped.
 
-One mistake after the cliff: we renamed about 45 page slugs with 308 redirects (October 31 and November 5),
-hoping cleaner URLs would help. It added churn to a site that was already filtered, and it told us
-nothing. We stopped.
+## What Google likes and does not like, in its own words
 
-## What we are testing now
+Read on December 31, 2026. Follow the links; Google changes these pages.
 
-- **Fewer, deeper pages.** The pages that survived were deep dives on companies people search for by name.
-  We write fewer pages and put more into each one.
-- **Pages built on data few others have.** AI Overviews still cite those pages on queries where Google's
-  ten blue links no longer show us. Data no one else has is the part of the site the filter did not reach.
-- **YouTube and LinkedIn.** Google shows a video block on every one of the 30 lost queries and ranks LinkedIn
-  often. We publish there as surfaces Google still trusts.
-- **Pre-registered predictions.** Written down on November 27, 2026, before the work, and scored on
-  December 11 and December 25 from the same raw Search Console export:
-  1. With no new programmatic profile pages indexed and effort moved to deep dives, blog impressions reach
-     3,000 a day by December 25 (baseline 2,438 a day, the Nov 19 to 25 average). Killed if under 2,500.
-  2. Visits from AI assistants (ChatGPT, Claude, Perplexity) reach 200 per 14 days (baseline 133). Killed if under 140.
-  3. At least 3 of 10 YouTube Shorts titled as lost queries appear in Google's video block for that query
-     within 14 days of upload. Killed if none after 21 days.
-  We will add the results to this chapter and to [RESULTS.md](../../RESULTS.md), including the ones we get wrong.
+| Google says | Where |
+|---|---|
+| Core updates "don't target specific sites or individual web pages". Wait at least a full week after one completes before you analyze your site. | [Core updates](https://developers.google.com/search/docs/appearance/core-updates) |
+| "Avoid doing 'quick fix' changes (like removing some page element because you heard it was bad for SEO)." | [Core updates](https://developers.google.com/search/docs/appearance/core-updates) |
+| "Deleting content is a last resort, and only to be considered if you think the content can't be salvaged." | [Core updates](https://developers.google.com/search/docs/appearance/core-updates) |
+| Improvements can show in a few days, "but it could take several months", and there is no guarantee. | [Core updates](https://developers.google.com/search/docs/appearance/core-updates) |
+| Adding a lot of new content, or removing a lot of old content, to seem "fresh" does not help: "No, it won't". | [Helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) |
+| "Avoid changing a page's date unless the content has substantially changed." | [Attribution and factuality](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality) |
+| "Check your pages for factual errors, and update them when information changes." | [Attribution and factuality](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality) |
+| Many pages made mainly to manipulate rankings are scaled content abuse, "no matter how it's created". | [Spam policies](https://developers.google.com/search/docs/essentials/spam-policies) |
+| A separate page for every variation of a question, made mainly to manipulate rankings or AI answers, breaks that same policy. | [AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) |
+| Buying or selling links for ranking is link spam. Mark ads and paid placements with `rel="sponsored"`. | [Spam policies](https://developers.google.com/search/docs/essentials/spam-policies), [outbound links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links) |
+| Unique content will likely matter more for AI search "than any of the other suggestions in this guide". | [AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) |
+
+What it says about AI answers, and about llms.txt, is in [chapter 1](01-geo-aeo.md#what-google-says-about-geo-and-aeo).
+
+## Our predictions, scored
+
+On November 27, 2026, before the work, we wrote down three predictions and promised to publish the misses.
+
+1. **Blog impressions would rise to a set level by December 25.** Wrong. They did not reach it.
+2. **Visits from AI assistants would grow by about half.** Not scored yet.
+3. **At least 3 of 10 short videos titled as search queries would show in Google's video block.** Not scored yet.
+
+We will add 2 and 3 here when they are scored.
 
 ## Lessons
 
-1. **No bursts.** Publishing or rewriting hundreds of pages in a few days is a pattern search engines have every
-   reason to distrust. Cap automated output per day and keep it capped.
-2. **Keep paid placements visibly separate from rankings.** Disclose every paid link with `rel="sponsored"`, and enforce it with a test, not a policy doc.
-3. **No slug churn.** After a hit, renaming URLs only adds noise. Fix the cause, then wait.
-4. **Diagnose filter vs demotion before you act.** Rewrites can help a demoted page. On a filtered site they are
-   unlikely to help, because pages that still rank 1 to 5 when shown are not losing on quality. Check retention by type, country and
-   device, position when shown, and indexing, then decide what to do.
-5. **Keep publishing the bad windows.** This chapter is part of the results.
+1. **No bursts.** Publishing or rewriting hundreds of pages in a few days gives a search engine every reason for
+   distrust. Cap automated output per day and keep it capped.
+2. **Keep paid placements visibly apart from rankings.** Mark every paid link, and enforce it with a test. A policy
+   document does not stop a missing attribute.
+3. **No address churn.** After a drop, renaming URLs only adds noise. Fix the cause, then wait.
+4. **Diagnose before you act.** Rewrites can help a demoted page. They are unlikely to help a page that still ranks well
+   whenever it is shown. Check page types, countries, devices, position when shown, and indexing. Then decide.
+5. **Do not judge an update while it rolls out.** Note the start and end dates, wait a week, compare full weeks.
+6. **Write predictions down before the work.** It is the only way we would have admitted that the first one failed.

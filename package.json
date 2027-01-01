@@ -1,7 +1,7 @@
 {
   "name": "ai-seo-playbook",
-  "version": "2.0.0",
-  "description": "The open-source SEO + GEO/AEO playbook: tested scripts, guardrails and methodology behind a site that reached 11.08M impressions / 44.8K clicks in 90 days (Jun-Sep 2026), and the forensics of the sitewide Google filter that followed (Oct 2026). Human-vs-AI-agent query analysis, matched-control measurement, entity pages, evidence-verified facts.",
+  "version": "2.1.0",
+  "description": "The open-source SEO, GEO and AEO playbook: scripts and guardrails for content sites. Finds unsourced figures, charts that contradict themselves, pages that vanish from search, and AI-agent traffic posing as people.",
   "author": "Trace Cohen <t@nyvp.com>",
   "license": "MIT",
   "type": "module",
@@ -36,6 +36,9 @@
     "verify-evidence": "node scripts/evidence-verifier.mjs",
     "rewrite-detector": "node scripts/rewrite-detector.mjs",
     "filter-detector": "node scripts/filter-detector.mjs",
+    "check-claims": "node scripts/claims-checker.mjs",
+    "visible-pages": "node scripts/visible-pages.mjs",
+    "glued-links": "node scripts/glued-links.mjs",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {

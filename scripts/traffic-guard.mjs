@@ -3,7 +3,7 @@
  * Traffic Guard: daily Search Console drop alarm (the one we wish we'd had).
  *
  * A middleware change once served `X-Robots-Tag: noindex` on every public page for 28 hours.
- * Daily impressions fell ~55% before anyone noticed, because 28-day rolling reports smooth a
+ * Daily impressions fell steeply before anyone noticed, because 28-day rolling reports smooth a
  * cliff into a slope. This checks the last COMPLETE day (today-3; GSC's newest days are
  * provisional) against three baselines:
  *   1. same weekday, previous 2 weeks (handles weekend seasonality)

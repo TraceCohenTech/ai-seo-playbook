@@ -1,12 +1,25 @@
 # Changelog
 
-## Unreleased: the October 2026 incident
+## 2.1.0 (2026-12-31): checks and guards
 
-- New chapter: [7. Incident: the October 2026 sitewide filter](docs/playbook/07-incident-sitewide-filter-oct-2026.md),
-  an honest postmortem of the Oct 19, 2026 cliff (about 98% of impressions lost, pages still indexed and ranking when shown)
-- New tool: `filter-detector.mjs` tells a sitewide filter from a demotion, an indexing problem or a localized drop,
-  offline from Search Console exports (page, country and device by date), with fixture tests
-- RESULTS.md: new dated "Since Oct 19, 2026" section; the original 90-day numbers are labelled with their window
+**New tools**, all offline-capable and without a dependency
+- `claims-checker.mjs`: figures without a source link nearby, and charts whose caption contradicts their own bars
+- `visible-pages.mjs`: no page leaves your sitemap without a reason, a name and a date
+- `glued-links.mjs`: words that lost their space next to a link ("according toAcme"), in JSX or live HTML
+- `filter-detector.mjs`: tells a sitewide filter from a demotion, an indexing problem or a localized drop, from Search
+  Console exports
+
+**New and rewritten chapters**
+- [7. What we changed and what we learned from the fall 2026 updates](docs/playbook/07-incident-sitewide-filter-oct-2026.md):
+  the fixes, the lessons, what Google itself says, and our predictions, scored
+- [8. Checking figures and charts](docs/playbook/08-checking-figures-and-charts.md): the kinds of mistakes we found in our own charts, and the rules that find them
+- [9. Prove it before you ship](docs/playbook/09-prove-it-before-you-ship.md): a saved source for every figure, a merge
+  check, a live check
+- Chapter 1: what Google says about GEO and AEO, and our own citation check
+- Chapter 3: pages that vanish by accident, and a loading screen that never left
+
+**Corrected guidance**
+- Google Search ignores `llms.txt`, says Google. We still keep one for assistants that read it.
 
 ## 2.0.0 (2026-09-24): SEO + GEO/AEO edition
 

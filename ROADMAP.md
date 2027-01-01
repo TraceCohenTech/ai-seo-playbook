@@ -3,10 +3,14 @@
 This repository is and stays **free and open source (MIT)**: the playbook, the scripts and the configs.
 
 ## Now
-- Playbook v2: SEO + GEO/AEO, measurement, incidents, entity pages, refresh system
+- Playbook v2.1: SEO + GEO/AEO, measurement, incidents, entity pages, refresh system, checking figures and charts,
+  proving a change before and after it ships
 - Scripts that are tested, documented (`--help`) and CI-friendly (exit codes)
 
 ## Next
+- The two predictions still open in [chapter 7](docs/playbook/07-incident-sitewide-filter-oct-2026.md#our-predictions-scored), scored
+- What we see after Google's January 2027 core update, with dates
+- `claims-checker` for more chart libraries (tell us which one you use)
 - `npx ai-seo-playbook <command>`: a single CLI entry point
 - An AI-citation benchmark: a monthly sampled measurement of which domains ChatGPT, Perplexity, Claude and
   Gemini cite for a fixed query set (official APIs only)
